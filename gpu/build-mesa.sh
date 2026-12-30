@@ -77,7 +77,7 @@ flags="'-target', 'x86_64-pc-freebsd12-elf', '-D_GNU_SOURCE', '-D__PS4__', '-D__
   '-march=btver2', '-isysroot', '$OPENORBIS', '-isystem', '$PS4_SYSROOT/libc-overlay',
   '-isystem', '$HERE/mesa-overlay', '-I$PSB/src/libdrm', '-I$PSB/src/libdrm/include/drm',
   '-isystem', '$OPENORBIS/include', '-I$OPENORBIS/usr/include'"
-link="'-fuse-ld=/usr/bin/ld.lld-$CLANG_VER', '-nostdlib', '-Wl,-m,elf_x86_64', '-Wl,-pie',
+link="'-fuse-ld=$(command -v ld.lld-$CLANG_VER)', '-nostdlib', '-Wl,-m,elf_x86_64', '-Wl,-pie',
   '-Wl,--eh-frame-hdr', '-Wl,--script,$OPENORBIS/link.x', '-L$OPENORBIS/lib',
   '$OPENORBIS/lib/crt1.o', '-lkernel', '-lc', '-lclang_rt.builtins-x86_64', '-lSceLibcInternal'"
 cat > "$CROSS" <<EOF

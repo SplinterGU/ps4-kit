@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ps4-kit <ps4-kit@localhost>
+Date: Mon, 14 Dec 2026 00:00:00 +0000
+Subject: [PATCH] PS4: do not pick up the build machine libelf
+
+---
+diff --git a/meson.build b/meson.build
+index 2a78cf3..081b549 100644
+--- a/meson.build
++++ b/meson.build
+@@ -1991,7 +1991,7 @@ endif
+ 
+ dep_elf = dependency('libelf', required : false)
+ if not with_platform_windows and not dep_elf.found()
+-  dep_elf = cc.find_library('elf', required : false)
++  dep_elf = null_dep  # PS4: no coger la libelf del PC
+ endif
+ if dep_elf.found()
+   pre_args += '-DUSE_LIBELF'
+-- 
+2.0
+
