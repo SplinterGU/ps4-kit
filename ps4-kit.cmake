@@ -253,7 +253,7 @@ function(ps4_kit_app target)
     # Ascension v00.01). These are the wrapped functions only the C library defines (libkernel does
     # not export them): --undefined loads its definitions, as for stdio. malloc_usable_size is wrapped
     # process-wide (V8 v00.01 added it by hand).
-    foreach (fn openat fstatat unlinkat fchdir fchmodat getcwd realpath utimensat malloc_usable_size)
+    foreach (fn openat fstatat unlinkat fchdir fchmodat getcwd realpath utimensat malloc_usable_size getaddrinfo)
         target_link_options(${target} PRIVATE --undefined=${fn})
     endforeach ()
     # Code from Windows names its import libraries with #pragma comment(lib, "d3d12.lib"); clang puts
