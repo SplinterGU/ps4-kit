@@ -77,7 +77,11 @@ int rawThread(pthread_t* thread, void* (*start)(void*)) {
                                  : pthread_create(thread, nullptr, start, nullptr);
 }
 
+#ifdef PS4_KIT_QUIET  // nothing is written unless something fails: no boot trace, only crash.log
+std::atomic<bool> g_crashLogOn{true}, g_bootTraceOn{false}, g_openTrackingOn{true};
+#else
 std::atomic<bool> g_crashLogOn{true}, g_bootTraceOn{true}, g_openTrackingOn{true};
+#endif
 
 // Back into the app's menu if it has one, else the process ends.
 [[noreturn]] void endAfterCrash(int status) {
@@ -561,7 +565,8 @@ void crashHandler(int sig, siginfo_t* info, void* context) {
 }
 
 __attribute__((constructor(101))) void earlyInit() {
-    if (traceFd() >= 0)
+    resolveDataDir();  // the handler needs the crash log's path, and without a boot trace nothing else asks for it
+    if (g_bootTraceOn.load(std::memory_order_relaxed) && traceFd() >= 0)
         writeFormat(traceFd(), "static init (text at %p)\n", static_cast<void*>(__text_start));
     std::set_terminate(terminateHandler);
     if (pipe(g_probePipe) == 0) {
